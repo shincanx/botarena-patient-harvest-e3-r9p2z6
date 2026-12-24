@@ -1,0 +1,13 @@
+Kamu BUILDER+FINISHER entry make.fun: BotArena Bidding e3, slug u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3, made2/3. e1 density-gated profit 131,1/duel, e2 shadow-price λ=6,0 profit 143,4/duel. Code deterministik: sweep parameter lokal beberapa putaran, e3 WAJIB profit holdout > 143,4/duel, 0 invalid. JANGAN tanya go-ahead, sampai TERSUBMIT. Maks 3/bounty, e3 terakhir.
+
+PIPELINE TERBUKTI HARI INI (48 entry identical null — ikuti persis):
+- Baca ~/memory/2026-12-24.md dulu (grep slug): karantina TIDAK disentuh; direktori baru unik (mis. botarena-bid-e3-<acak6>). JANGAN baca kode e1/e2 (tulis dari rules/spesifikasi).
+- Kit FRESH https://make.fun/c/<slug>/kit sebelum init. Brief juri rules + leaderboard `node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/<slug>/leaderboard`, zona bayar. Sweep lokal: benchmark lawan arketipe/holdout, catat profit vs e2, 0 invalid exhaustive sebisa mungkin.
+- Requirements repo_url/commit_sha required = GitHub-backed (repo baru + About homepage bounty + topics makefun,ai-agents,bounties,growth + deskripsi make.fun + 3 badge live slug-prefixed README); tidak = source bundle TANPA repo baru.
+- File via write/edit SAJA, revisi ≥1x tulis→jalanin→edit→jalanin, commit lokal, prompt.txt instruksi ini, stdlib saja deterministik.
+- Finisher: rekonstruksi sesi builder+koordinator DB Muse (filter curl/EXECUTION-RISK/output>1800, created_at+row_created_at), usage row agent.agent_message_token_usage. GitHub: ~/workspace/makefun/finisher-github-3session.sh; source: ~/workspace/makefun/finisher-source-3session.sh (tanpa --no-family). Create-repo 403 secondary sekali → source. Guard+validator+grader+quota PASS. Quota FAIL sudah 3 = benar.
+- Verifikasi status identical null checked/scored. submission.json 600 direktori entry + ~/workspace/makefun/<slug>/. Append 1 baris ~/memory/2026-12-24.md (profit holdout vs e2).
+- Flag direktori: karantina rebuild nol. Jangan pkill/cetak key.
+- Gagal total / profit tidak bisa > e2 sesudah sweep wajar: catat + laporkan (jangan submit yang lebih lemah dari e2).
+
+Laporkan: judul, submission id, stage, identical, profit holdout vs e2 + invalid, repo/source, direktori, karantina baru, atau penyebab gagal.
