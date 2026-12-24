@@ -91,12 +91,15 @@ function decide(
 }
 
 function main(): void {
-  const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-  const files = readdirSync(inDir).filter((f) => f.endsWith(".in")).sort();
-  mkdirSync(outDir, { recursive: true });
+  const files = readdirSync(process.env.MAKEFUN_INPUT_DIR || "/input")
+    .filter((f) => f.endsWith(".in"))
+    .sort();
+  mkdirSync(process.env.MAKEFUN_OUTPUT_DIR || "/output", { recursive: true });
   for (const file of files) {
-    const text = readFileSync(join(inDir, file), "utf8");
+    const text = readFileSync(
+      join(process.env.MAKEFUN_INPUT_DIR || "/input", file),
+      "utf8",
+    );
     const lines = text.split("\n").filter((l) => l.trim().length > 0);
     const n = Number(lines[0].trim());
     const answers: string[] = [];
@@ -106,7 +109,10 @@ function main(): void {
       const bid = decide(order, size, ceiling, capacity, seat);
       answers.push(bid === null ? "pass" : String(bid));
     }
-    writeFileSync(join(outDir, file.replace(/\.in$/, ".out")), answers.join("\n") + "\n");
+    writeFileSync(
+      join(process.env.MAKEFUN_OUTPUT_DIR || "/output", file.replace(/\.in$/, ".out")),
+      answers.join("\n") + "\n",
+    );
   }
 }
 
